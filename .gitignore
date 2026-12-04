@@ -1,0 +1,11 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.db
+pipeline/**/reports/
+pipeline/artifacts/
+pipeline/unified-report.html
+docker-compose.localhost.yml
+.env
+.DS_Store

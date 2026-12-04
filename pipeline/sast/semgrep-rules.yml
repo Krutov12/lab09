@@ -1,0 +1,32 @@
+rules:
+  - id: py-sql-fstring
+    languages: [python]
+    severity: ERROR
+    message: "SQL собирается через f-string. Это CWE-89."
+    patterns:
+      - pattern: $Q = f"...{$X}..."
+      - metavariable-regex:
+          metavariable: $Q
+          regex: (?i).*(query|sql|stmt).*
+
+  - id: hardcoded-password
+    languages: [python]
+    severity: ERROR
+    message: "Пароль или секрет зашит в исходник."
+    patterns:
+      - pattern: $VAR = "..."
+      - metavariable-regex:
+          metavariable: $VAR
+          regex: (?i).*(password|passwd|secret|api_key|token).*
+
+  - id: py-eval-user-input
+    languages: [python]
+    severity: ERROR
+    message: "eval на пользовательском вводе. CWE-95."
+    pattern: eval(...)
+
+  - id: py-debug-flask
+    languages: [python]
+    severity: WARNING
+    message: "Flask запущен с debug=True."
+    pattern: app.run(..., debug=True)
