@@ -10,3 +10,13 @@
 На этой машине порт 8080 занят. Локальная проверка — `docker compose -f docker-compose.yml -f docker-compose.localhost.yml` на `127.0.0.1:18082`. На раннере GitHub слушает `localhost:8080`.
 
 Ключ NVD в репозиторий не клался. Job SCA не роняет конвейер, если Dependency-Check не скачал базу: рядом пишется Trivy fs.
+
+## Обвязка
+
+В корне: `LICENSE` (MIT, 2026, Крутов Алексей), `NOTICE`, `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`.
+
+## Проверка
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.localhost.yml config
+```
